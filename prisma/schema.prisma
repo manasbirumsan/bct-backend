@@ -1,0 +1,26 @@
+// This is your Prisma schema file
+// It defines the structure of your database tables
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Beneficiary {
+  id              Int      @id @default(autoincrement())
+  fullName        String
+  phone           String?
+  gender          String?
+  district        String?
+  wardNo          String?
+  idType          String?
+  idNumber        String?
+  bankName        String?
+  accountNumber   String?
+  isSynced        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+}
