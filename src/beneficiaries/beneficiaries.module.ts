@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { BeneficiariesService } from './beneficiaries.service';
 import { BeneficiariesController } from './beneficiaries.controller';
+import { BeneficiariesService } from './beneficiaries.service';
 import { PrismaService } from '../prisma.service';
 
 @Module({

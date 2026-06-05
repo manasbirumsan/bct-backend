@@ -31,6 +31,14 @@
 $ npm install
 ```
 
+Create a local environment file before running Prisma or the application:
+
+```bash
+$ cp .env.example .env
+```
+
+Then update `.env` with your database connection string.
+
 ## Compile and run the project
 
 ```bash
