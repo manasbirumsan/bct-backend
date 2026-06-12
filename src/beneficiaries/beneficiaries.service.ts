@@ -5,58 +5,71 @@ import { PrismaService } from '../prisma.service';
 export class BeneficiariesService {
   constructor(private prisma: PrismaService) {}
 
-  private mapDto(dto: any) {
-    return {
-      consent: dto?.baseline_info?.consent ?? null,
-      interviewerName: dto?.baseline_info?.interviewer_name ?? null,
-
-      interviewDate: dto?.baseline_info?.interview_date
-        ? new Date(dto.baseline_info.interview_date)
-        : null,
-
-      district: dto?.baseline_info?.district ?? null,
-      wardNo: dto?.baseline_info?.ward_no ?? null,
-
-      fullName: dto?.household_head?.full_name ?? null,
-      gender: dto?.household_head?.gender ?? null,
-      phone: dto?.household_head?.phone ?? null,
-
-      idType: dto?.household_head?.id_type ?? null,
-      idNumber: dto?.household_head?.id_number ?? null,
-      issuedDistrict: dto?.household_head?.issued_district ?? null,
-
-      bankName: dto?.bank_info?.bank_name ?? null,
-      branchLocation: dto?.bank_info?.branch_location ?? null,
-      accountHolderName: dto?.bank_info?.account_holder_name ?? null,
-      accountNumber: dto?.bank_info?.account_number ?? null,
-      reEnterAccountNumber: dto?.bank_info?.re_enter_account_number ?? null,
-
-      isSynced: false,
-    };
-  }
-
   async create(dto: any) {
+    console.log("REQUEST BODY:", JSON.stringify(dto, null, 2));
+
+    
+    const formData = dto.data ? dto.data : dto; 
+
     return this.prisma.beneficiary.create({
-      data: this.mapDto(dto),
+      data: {
+        source: dto.source || formData.source || null,
+        
+        fullName: formData.fullName || formData.full_name || null,
+        phone: formData.phone || formData.phone_number || null,
+        gender: formData.gender || null,
+        district: formData.district || null,
+        wardNo: formData.wardNo ? String(formData.wardNo) : null,
+        consent: formData.consent ?? null,
+        interviewer_name: formData.interviewer_name || formData.interviewerName || null,
+        interviewDate: formData.interviewDate ? new Date(formData.interviewDate) : null,
+
+        extras: formData, 
+        isSynced: false,
+      },
     });
   }
 
-  async findAll() {
+  async findAll(source?: string) {
     return this.prisma.beneficiary.findMany({
+      where: source ? { source } : {},
       orderBy: { createdAt: 'desc' },
     });
   }
 
+  async findOne(id: number) {
+    return this.prisma.beneficiary.findUnique({
+      where: { id },
+    });
+  }
+  
   async update(id: number, dto: any) {
+
+    const formData = dto.data ? dto.data : dto;
+
     return this.prisma.beneficiary.update({
-      where: { id: Number(id) },
-      data: this.mapDto(dto),
+      where: { id },
+      data: {
+        source: dto.source || formData.source || undefined,
+        
+        
+        fullName: formData.fullName || formData.full_name || undefined,
+        phone: formData.phone || formData.phone_number || undefined,
+        gender: formData.gender || undefined,
+        district: formData.district || undefined,
+        wardNo: formData.wardNo ? String(formData.wardNo) : undefined,
+        consent: formData.consent ?? undefined,
+        interviewer_name: formData.interviewer_name || formData.interviewerName || undefined,
+
+
+        extras: formData, 
+      },
     });
   }
 
   async remove(id: number) {
     return this.prisma.beneficiary.delete({
-      where: { id: Number(id) },
+      where: { id },
     });
   }
 }

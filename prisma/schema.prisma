@@ -12,8 +12,9 @@ model Beneficiary {
   uuid                 String   @unique @default(uuid()) @db.Uuid()
 
   consent              String?
-  interviewerName      String?
+  interviewer_name      String?
   interviewDate        DateTime?
+  source               String?
 
   district             String?
   wardNo               String?
@@ -49,8 +50,12 @@ model Beneficiary {
 }
 
 model Survey {
-  id        Int      @id @default(autoincrement())
-  data      Json?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          Int @id @default(autoincrement())
+
+  surveyType  String @default("unknown")
+  title       String @default("untitled")
+  data        Json?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
